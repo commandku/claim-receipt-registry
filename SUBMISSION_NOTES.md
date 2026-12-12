@@ -4,6 +4,10 @@
 
 Claim Receipt Registry
 
+## Author
+
+Built by gracetyn.
+
 ## Category
 
 Intelligent Contract
@@ -44,40 +48,38 @@ then reduces the result to a small verdict field that validators can compare.
 4. Wait for the transaction to finalize.
 5. Call `get_record(0)` or `get_latest()` and read the JSON receipt.
 
+## Live deployment
+
+- Network: GenLayer Studio Next, chain 61997.
+- Contract: `0x6c25Bf268392E7fC959534c32E0431F6C2C80992`
+- Explorer: https://explorer-studio-next.genlayer.com/address/0x6c25Bf268392E7fC959534c32E0431F6C2C80992
+- Deploy transaction: `0x35c1c36d8cd37d5e79ec7f49416aea2c41599e9025cd4581f95c561cd51ca864`, finalized.
+- Receipt 0: `0x77d6adfcb4511d189e00fbb2124e25ebe83a5374703f563630c5cc54ac14dcfa`, finalized, verdict `NOT_ENOUGH_EVIDENCE` for a Python
+  claim checked against the FAQ page, because the fetched page text was
+  mostly metadata and navigation.
+- Receipt 1: `0x9eb042de6d1a761be05917de8580725c7e762faa129ecaffb6199998b7665dc6`, finalized, verdict `SUPPORTED`.
+- Read back: `get_count()` returned `2`. `get_record(1)` matched
+  `get_latest()`.
+
 ## Example input
 
 ```text
-claim: GenLayer Intelligent Contracts are written in Python.
-source_url: https://docs.genlayer.com/FAQ
+claim: This page collects short, complete contracts for patterns that come up in almost every GenLayer project.
+source_url: https://docs.genlayer.com/developers/intelligent-contracts/examples/snippets.md
 ```
 
 ## Expected output
 
-The receipt should contain verdict `SUPPORTED`, the same claim and source
-URL, the submitter address, and a short evidence note saying the FAQ
-describes Intelligent Contracts as Python classes.
-
-Example shape:
-
-```json
-{
-  "claim": "GenLayer Intelligent Contracts are written in Python.",
-  "evidence": "The FAQ says Intelligent Contracts are Python classes extending gl.Contract.",
-  "id": 0,
-  "source_url": "https://docs.genlayer.com/FAQ",
-  "submitter": "0x0000000000000000000000000000000000000000",
-  "verdict": "SUPPORTED"
-}
-```
-
-Evidence wording can vary. The verdict is the consensus field.
+The receipt contains verdict `SUPPORTED`, the same claim and source URL,
+the submitter address, and a short evidence note quoting the opening
+sentence of the source page. Evidence wording can vary. The verdict is the
+consensus field.
 
 ## Second manual check
 
-Submit a claim that the source does not answer, for example a future price
-claim checked against the same FAQ page. The expected verdict is
-`NOT_ENOUGH_EVIDENCE`. This shows the contract does not force weak evidence
-into a false yes or no answer.
+Check a claim against a page whose fetched text does not answer it. Receipt
+0 is the live example: the contract returned `NOT_ENOUGH_EVIDENCE` instead
+of forcing weak evidence into a false yes or no answer.
 
 ## Deploy steps for Studio Next
 
@@ -110,13 +112,14 @@ the user manual click worked immediately.
   this file into the submission notes.
 - Say clearly that it is testnet only and holds no funds.
 
-## Validation done before deploy
+## Validation done
 
 - Python syntax checked locally with `py_compile`.
 - API names checked against official GenLayer docs and the GenVM v0.4
   migration guide.
-- Not yet deployed. Live validator behavior still needs the Studio Next
-  deploy and example call above.
+- Deployed on Studio Next and finalized.
+- Two live `submit_claim` calls finalized under full consensus.
+- Receipts read back with `get_count`, `get_record`, and `get_latest`.
 
 ## Known limits
 

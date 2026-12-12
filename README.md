@@ -1,5 +1,7 @@
 # Claim Receipt Registry
 
+Built by gracetyn.
+
 A small GenLayer Intelligent Contract that turns a public claim check into a
 consensus verified receipt.
 
@@ -68,30 +70,32 @@ Validators compare only the verdict field. Evidence wording may differ between
 LLMs, so it is stored from the accepted leader result but is not required to
 match word for word.
 
+## Live testnet deployment
+
+Deployed on GenLayer Studio Next, chain 61997.
+
+- Contract: `0x6c25Bf268392E7fC959534c32E0431F6C2C80992`
+- Explorer: https://explorer-studio-next.genlayer.com/address/0x6c25Bf268392E7fC959534c32E0431F6C2C80992
+- Deploy transaction: `0x35c1c36d8cd37d5e79ec7f49416aea2c41599e9025cd4581f95c561cd51ca864`, finalized.
+- Receipt 0 transaction: `0x77d6adfcb4511d189e00fbb2124e25ebe83a5374703f563630c5cc54ac14dcfa`, finalized, verdict
+  `NOT_ENOUGH_EVIDENCE`. The fetched FAQ page was mostly metadata, so the
+  contract refused to invent support.
+- Receipt 1 transaction: `0x9eb042de6d1a761be05917de8580725c7e762faa129ecaffb6199998b7665dc6`, finalized, verdict `SUPPORTED`.
+- Read back after both calls: `get_count()` returned `2`, and
+  `get_record(1)` matched `get_latest()`.
+
 ## Example
 
 Input:
 
 ```text
-claim: GenLayer Intelligent Contracts are written in Python.
-source_url: https://docs.genlayer.com/FAQ
+claim: This page collects short, complete contracts for patterns that come up in almost every GenLayer project.
+source_url: https://docs.genlayer.com/developers/intelligent-contracts/examples/snippets.md
 ```
 
-Expected receipt shape:
-
-```json
-{
-  "claim": "GenLayer Intelligent Contracts are written in Python.",
-  "evidence": "The FAQ says Intelligent Contracts are Python classes extending gl.Contract.",
-  "id": 0,
-  "source_url": "https://docs.genlayer.com/FAQ",
-  "submitter": "0x0000000000000000000000000000000000000000",
-  "verdict": "SUPPORTED"
-}
-```
-
-The submitter and evidence wording will differ in a real call. The important
-consensus field is the verdict.
+Receipt 1 returned verdict `SUPPORTED` with evidence quoting the opening
+sentence of the source page. The submitter and evidence wording will differ
+in a real call. The important consensus field is the verdict.
 
 A weak source should not be forced into a yes or no answer. For example, a
 claim about a future token price checked against a general documentation page
